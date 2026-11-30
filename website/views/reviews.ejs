@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="card wider">
+        <%- include('nav', { title: 'Reviews' }) %>
+
+        <h3>Books and their ratings</h3>
+        <% if (books.length === 0) { %>
+            <p class="empty">No books yet.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Title</th><th>Reviews</th><th>Average rating</th><th>Label</th></tr>
+                    <% books.forEach(r => { %>
+                        <tr>
+                            <td><%= r.title %></td>
+                            <td><%= r.reviews %></td>
+                            <td><%= r.avg_rating %></td>
+                            <td><%= r.label %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+
+        <h3>Books rated higher than the average of all ratings</h3>
+        <p class="note">Average of all the ratings: <b><%= allAvg === null ? '-' : allAvg %></b></p>
+        <% if (top.length === 0) { %>
+            <p class="empty">No book is above the average rating.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Title</th><th>Average rating</th></tr>
+                    <% top.forEach(r => { %>
+                        <tr>
+                            <td><%= r.title %></td>
+                            <td><%= r.avg_rating %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

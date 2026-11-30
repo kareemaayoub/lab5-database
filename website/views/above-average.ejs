@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Above average</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="card wider">
+        <%- include('nav', { title: 'Above average' }) %>
+
+        <h3>Books that cost more than the average price</h3>
+        <% if (books.length === 0) { %>
+            <p class="empty">No book costs more than the average.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Title</th><th>Author</th><th>Price</th><th>Library average</th></tr>
+                    <% books.forEach(r => { %>
+                        <tr>
+                            <td><%= r.title %></td>
+                            <td><%= r.author %></td>
+                            <td><%= r.price %></td>
+                            <td><%= Number(r.avg_price).toFixed(2) %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

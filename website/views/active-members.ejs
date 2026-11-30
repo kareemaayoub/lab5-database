@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active members</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="card wider">
+        <%- include('nav', { title: 'Active members' }) %>
+
+        <h3>Members with more loans than the average</h3>
+        <p class="note">Average number of loans per member: <b><%= avgLoans === null ? 0 : Number(avgLoans).toFixed(2) %></b> (members with 0 loans count too)</p>
+        <% if (members.length === 0) { %>
+            <p class="empty">No member is above the average.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Name</th><th>Loans</th></tr>
+                    <% members.forEach(r => { %>
+                        <tr>
+                            <td><%= r.name %></td>
+                            <td><%= r.loans %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+
+        <h3>Authors with at least one borrowed book</h3>
+        <% if (authors.length === 0) { %>
+            <p class="empty">No author has a borrowed book.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Author</th><th>Country</th></tr>
+                    <% authors.forEach(r => { %>
+                        <tr>
+                            <td><%= r.name %></td>
+                            <td><%= r.country %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

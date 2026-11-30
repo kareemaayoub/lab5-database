@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="card wider">
+        <%- include('nav', { title: 'Countries' }) %>
+
+        <h3>Countries of the authors and the publishers</h3>
+        <% if (all.length === 0) { %>
+            <p class="empty">No countries yet.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Country</th></tr>
+                    <% all.forEach(r => { %>
+                        <tr>
+                            <td><%= r.country %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+
+        <h3>Countries with both an author and a publisher</h3>
+        <% if (both.length === 0) { %>
+            <p class="empty">No country has both.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Country</th></tr>
+                    <% both.forEach(r => { %>
+                        <tr>
+                            <td><%= r.country %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+
+        <h3>Countries with an author but no publisher</h3>
+        <% if (authorOnly.length === 0) { %>
+            <p class="empty">Every author country also has a publisher.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Country</th></tr>
+                    <% authorOnly.forEach(r => { %>
+                        <tr>
+                            <td><%= r.country %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+
+        <h3>Authors and members</h3>
+        <% if (people.length === 0) { %>
+            <p class="empty">Nobody yet.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table class="data">
+                    <tr><th>Name</th><th>Type</th></tr>
+                    <% people.forEach(r => { %>
+                        <tr>
+                            <td><%= r.name %></td>
+                            <td><%= r.type %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
