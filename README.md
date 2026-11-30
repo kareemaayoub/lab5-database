@@ -27,10 +27,10 @@ mysql -u root -p -e "SELECT VERSION();"
 2. Clone the repository and install the packages:
 ```
 git clone <repository link>
-cd lab5-2304003/website
+cd lab5-database/website
 npm install
 ```
-3. Create the databases. Run these from the `lab5-2304003` folder, in this order:
+3. Create the databases. Run these from the `lab5-database` folder, in this order:
 ```
 mysql -u root -p < website/database/schema.sql
 mysql -u root -p < problem2_DDL.sql
